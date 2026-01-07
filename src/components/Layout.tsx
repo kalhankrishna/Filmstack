@@ -80,7 +80,7 @@ export default function Layout() {
     
     return(
         <div className="flex flex-col gap-2 bg-slate-50">
-            <header className="grid grid-cols-3 items-center bg-slate-900 py-4 shadow-md">
+            <header className="sticky top-0 z-20 grid grid-cols-2 lg:grid-cols-3 items-center bg-slate-900 py-4 shadow-md">
                 <div className="flex items-center gap-6 mx-4">
                     <h1 className="text-2xl text-white font-monoton">Filmstack</h1>
                     <nav>
@@ -92,7 +92,7 @@ export default function Layout() {
                     </nav>
                 </div>
 
-                <div className="mx-auto relative" ref={dropdownRef}>
+                <div className="justify-self-end mr-4 lg:mx-auto relative" ref={dropdownRef}>
                     <form className="flex items-center" onSubmit={handleSearch}>
                         <input
                             type="search"
@@ -102,7 +102,7 @@ export default function Layout() {
                             value={query}
                             onChange={(e)=> setQuery(e.target.value)}
                             autoComplete="off"
-                            className="w-96 p-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="lg:w-96 p-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                         <button className="ml-1 text-white hover:bg-white/10 rounded-full p-1 transition duration-200" type="submit">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="size-6">
@@ -140,7 +140,7 @@ export default function Layout() {
                     )}
                 </div>
             </header>
-            <main>
+            <main className="min-h-screen">
                 <Outlet />
             </main>
             <footer className="bg-slate-900 mt-4">

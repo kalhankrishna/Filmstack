@@ -53,17 +53,17 @@ export default function MovieDetailsPage() {
                     <path fillRule="evenodd" d="M9.53 2.47a.75.75 0 0 1 0 1.06L4.81 8.25H15a6.75 6.75 0 0 1 0 13.5h-3a.75.75 0 0 1 0-1.5h3a5.25 5.25 0 1 0 0-10.5H4.81l4.72 4.72a.75.75 0 1 1-1.06 1.06l-6-6a.75.75 0 0 1 0-1.06l6-6a.75.75 0 0 1 1.06 0Z" clipRule="evenodd" />
                 </svg>
             </button>
-            <div className="flex gap-8 mt-4">
+            <div className="flex flex-col md:flex-row gap-8 mt-4">
                 {posterUrl && !imageError && (
                     <img
-                        className="w-1/3 flex-shrink-0 rounded-lg shadow-lg"
+                        className="w-full sm:w-2/3 md:w-1/3 mx-auto md:mx-0 max-w-md flex-shrink-0 rounded-lg shadow-lg"
                         src={movie.poster_path ? `https://image.tmdb.org/t/p/w300${movie.poster_path}` : 'https://via.placeholder.com/300x450?text=No+Image'} 
                         alt={movie.title}
                         onError={() => setImageError(true)}
                     />
                 )}
-                {(!posterUrl || imageError) && (
-                    <div className="w-1/3 flex-shrink-0 bg-gray-200 rounded flex items-center justify-center p-4">
+                {/* {(!posterUrl || imageError) && (
+                    <div className="flex items-center justify-center w-full min-h-[550px] sm:w-2/3 md:w-1/3 mx-auto md:mx-0 max-w-md flex-shrink-0 rounded-lg shadow-lg">
                         <div className="text-center">
                             <svg className="w-12 h-12 mx-auto text-gray-400 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -71,8 +71,8 @@ export default function MovieDetailsPage() {
                             <p className="text-gray-500 text-xs line-clamp-2">{movie.title}</p>
                         </div>
                     </div>
-                )}
-                <div className="w-2/3">
+                )} */}
+                <div className="w-full md:w-2/3">
                     <h1 className="text-3xl font-bold mb-2 text-slate-900">{movie.title}</h1>
                     <p className="text-lg italic text-gray-600 mb-4">{movie.tagline ? `"${movie.tagline}"` : 'N/A'}</p>
                     <div className="flex gap-4 mb-4">
